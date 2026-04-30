@@ -13,7 +13,27 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
+
+// Health check endpoint to debug
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    env: {
+      mongodb: !!process.env.MONGODB_URI,
+      cloudinary: !!process.env.CLOUDINARY_CLOUD_NAME,
+      nodeEnv: process.env.NODE_ENV,
+    }
+  });
+});
+
 app.use("/api", mediaRoutes);
+
+// Global error handler
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error("Unhandled error:", err);
+  const message = err instanceof Error ? err.message : "Internal server error";
+  res.status(500).json({ error: message });
+});
 
 // Connect to MongoDB once (cached for serverless)
 let isConnected = false;
