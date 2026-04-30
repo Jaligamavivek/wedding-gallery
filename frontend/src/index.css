@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --maroon: #7B1C2E;
+    --deep-maroon: #4A0E1A;
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --saffron: #E8751A;
+    --cream: #FDF6E3;
+    --dark-bg: #1A0A0E;
+    --card-bg: #2A1018;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--cream);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .light body {
+    background-color: #FDF6E3;
+    color: #2A1018;
+  }
+}
+
+@layer utilities {
+  /* Ornamental border using CSS */
+  .mandala-border {
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15), inset 0 0 0 1px rgba(201,168,76,0.3);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+  }
+
+  .maroon-gradient {
+    background: linear-gradient(135deg, #4A0E1A 0%, #7B1C2E 50%, #4A0E1A 100%);
+  }
+
+  .wedding-gradient {
+    background: linear-gradient(135deg, #1A0A0E 0%, #4A0E1A 30%, #7B1C2E 60%, #C9A84C 100%);
+  }
+
+  .glass {
+    background: rgba(74, 14, 26, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  .glass-gold {
+    background: rgba(201, 168, 76, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+  }
+
+  .card-shadow {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #C9A84C, #F0D080, #C9A84C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .masonry {
+    columns: 1;
+    column-gap: 1rem;
+  }
+
+  @media (min-width: 640px) { .masonry { columns: 2; } }
+  @media (min-width: 1024px) { .masonry { columns: 3; } }
+  @media (min-width: 1280px) { .masonry { columns: 4; } }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  /* Decorative divider */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold);
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Paisley pattern overlay */
+  .paisley-bg {
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(123,28,46,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(232,117,26,0.05) 0%, transparent 50%);
+  }
+}
