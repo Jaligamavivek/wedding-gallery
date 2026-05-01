@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import mediaRoutes from "./routes/media";
 
 dotenv.config();
+mongoose.set("bufferCommands", false);
 
 const app = express();
 
@@ -40,7 +41,11 @@ let isConnected = false;
 async function connectDB() {
   if (isConnected) return;
   const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017/ai-media-gallery";
-  await mongoose.connect(mongoUri);
+  await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 5000,
+    socketTimeoutMS: 10000,
+    bufferCommands: false,
+  });
   isConnected = true;
   console.log("MongoDB connected");
 }
